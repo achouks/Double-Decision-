@@ -360,6 +360,518 @@ const pick4 = (items: (() => ReactElement)[]) =>
     return <C />;
   };
 
+// ---------- birdwatching ----------
+
+function BirdLegs() {
+  return <path d="M40 76 L38 88 M50 76 L52 88" stroke={DARK} strokeWidth="2.5" strokeLinecap="round" />;
+}
+
+/** Robin: round body, round head, short tail. */
+function Robin() {
+  return (
+    <Svg>
+      <path d="M22 54 L4 46 L8 62 Z" fill="currentColor" />
+      <ellipse cx="44" cy="58" rx="28" ry="21" fill="currentColor" />
+      <circle cx="70" cy="40" r="14" fill="currentColor" />
+      <ellipse cx="56" cy="64" rx="14" ry="11" fill="#ffffff" opacity="0.3" />
+      <path d="M83 38 L96 42 L83 45 Z" fill="#f2b233" />
+      <circle cx="74" cy="36" r="2.6" fill={DARK} />
+      <path d="M28 52 Q40 44 52 52" stroke="#ffffff" strokeWidth="2" opacity="0.35" fill="none" />
+      <BirdLegs />
+    </Svg>
+  );
+}
+
+/** Cardinal: like the robin but with a tall pointed crest and a dark face mask. */
+function Cardinal() {
+  return (
+    <Svg>
+      <path d="M24 56 L2 52 L10 66 Z" fill="currentColor" />
+      <ellipse cx="44" cy="60" rx="27" ry="19" fill="currentColor" />
+      <circle cx="68" cy="42" r="13" fill="currentColor" />
+      <path d="M60 34 L64 12 L76 34 Z" fill="currentColor" />
+      <path d="M72 38 Q80 40 82 48 Q74 50 70 44 Z" fill={DARK} opacity="0.75" />
+      <path d="M80 40 L94 44 L80 48 Z" fill="#f2b233" />
+      <circle cx="71" cy="39" r="2.4" fill="#ffffff" />
+      <BirdLegs />
+    </Svg>
+  );
+}
+
+/** Sparrow (hard): robin-like, smaller head, streaked wing. */
+function Sparrow() {
+  return (
+    <Svg>
+      <path d="M22 56 L6 50 L10 64 Z" fill="currentColor" />
+      <ellipse cx="44" cy="58" rx="27" ry="19" fill="currentColor" />
+      <circle cx="69" cy="44" r="11" fill="currentColor" />
+      {[0, 1, 2].map((k) => (
+        <path key={k} d={`M${30 + k * 8} 50 L${38 + k * 8} 62`} stroke="#ffffff" strokeWidth="2.2" opacity="0.5" strokeLinecap="round" />
+      ))}
+      <path d="M79 42 L88 45 L79 48 Z" fill="#f2b233" />
+      <circle cx="72" cy="41" r="2.2" fill={DARK} />
+      <BirdLegs />
+    </Svg>
+  );
+}
+
+/** Blue jay (hard): cardinal-like crest swept back, barred long tail, pale face. */
+function BlueJay() {
+  return (
+    <Svg>
+      <path d="M24 54 L2 58 L6 68 L26 62 Z" fill="currentColor" />
+      <path d="M8 58 L10 66 M14 57 L15 65" stroke="#ffffff" strokeWidth="1.8" opacity="0.5" />
+      <ellipse cx="44" cy="58" rx="26" ry="19" fill="currentColor" />
+      <circle cx="68" cy="42" r="13" fill="currentColor" />
+      <path d="M58 36 L48 18 L70 32 Z" fill="currentColor" />
+      <ellipse cx="72" cy="46" rx="8" ry="6" fill="#ffffff" opacity="0.55" />
+      <path d="M80 40 L93 44 L80 47 Z" fill={DARK} />
+      <circle cx="71" cy="39" r="2.3" fill={DARK} />
+      <BirdLegs />
+    </Svg>
+  );
+}
+
+function Birdhouse() {
+  return (
+    <Svg>
+      <rect x="47" y="70" width="6" height="26" fill={DARK} opacity="0.6" />
+      <path d="M18 40 L50 10 L82 40 Z" fill="currentColor" />
+      <path d="M14 42 L50 8 L86 42" stroke={DARK} strokeWidth="5" fill="none" strokeLinejoin="round" opacity="0.55" />
+      <rect x="24" y="40" width="52" height="34" fill="currentColor" />
+      <circle cx="50" cy="54" r="8" fill={DARK} />
+      <rect x="47" y="64" width="6" height="2.5" fill={DARK} />
+    </Svg>
+  );
+}
+
+function BirdhouseOutline() {
+  return (
+    <Svg>
+      <path d="M16 42 L50 10 L84 42 Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
+      <rect x="26" y="42" width="48" height="32" fill="none" stroke="currentColor" strokeWidth="5" />
+    </Svg>
+  );
+}
+
+function BirdBackdrop() {
+  return (
+    <Backdrop>
+      <defs>
+        <linearGradient id="b-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a9d8f2" />
+          <stop offset="1" stopColor="#eaf6fb" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#b-sky)" />
+      <path d="M0 86 Q20 78 40 84 T80 82 T100 84 V100 H0 Z" fill="#7fb069" />
+      <path d="M0 12 Q18 16 30 10" stroke="#7a5230" strokeWidth="2.5" fill="none" />
+      <path d="M100 88 Q84 82 70 90" stroke="#7a5230" strokeWidth="2.5" fill="none" />
+      {[[8, 10, -30], [16, 16, 30], [24, 9, -20], [92, 84, 20], [84, 90, -30], [76, 86, 30]].map(([x, y, r], k) => (
+        <ellipse key={k} cx={x} cy={y} rx="2.4" ry="5" fill="#5f9a4a" transform={`rotate(${r} ${x} ${y})`} />
+      ))}
+    </Backdrop>
+  );
+}
+
+// ---------- under the sea ----------
+
+/** Fish, side view: oval body and forked tail. */
+function Fish() {
+  return (
+    <Svg>
+      <path d="M22 50 L4 32 L8 50 L4 68 Z" fill="currentColor" />
+      <ellipse cx="52" cy="50" rx="36" ry="21" fill="currentColor" />
+      <path d="M44 30 Q52 18 62 30 Z" fill="currentColor" />
+      <path d="M40 34 Q34 50 40 66" stroke="#ffffff" strokeWidth="2.5" opacity="0.45" fill="none" />
+      <circle cx="74" cy="46" r="4.5" fill="#ffffff" />
+      <circle cx="75" cy="46" r="2.2" fill={DARK} />
+    </Svg>
+  );
+}
+
+/** Angelfish (hard): fish-like but tall, with long fins and stripes. */
+function Angelfish() {
+  return (
+    <Svg>
+      <path d="M26 50 L10 40 L12 50 L10 60 Z" fill="currentColor" />
+      <path d="M26 50 Q40 26 62 32 L54 4 Q72 22 76 40 Q86 46 86 50 Q86 54 76 60 Q72 78 54 96 L62 68 Q40 74 26 50 Z" fill="currentColor" />
+      <path d="M46 30 L46 70 M60 32 L60 68" stroke="#ffffff" strokeWidth="3" opacity="0.45" />
+      <circle cx="74" cy="47" r="3.5" fill="#ffffff" />
+      <circle cx="75" cy="47" r="1.7" fill={DARK} />
+    </Svg>
+  );
+}
+
+/** Sea turtle, top view: domed shell, head and four flippers. */
+function Turtle() {
+  return (
+    <Svg>
+      <circle cx="50" cy="14" r="9" fill="currentColor" />
+      <path d="M30 34 Q10 24 6 34 Q16 42 28 42 Z M70 34 Q90 24 94 34 Q84 42 72 42 Z" fill="currentColor" />
+      <path d="M32 70 Q20 80 22 88 Q32 84 38 74 Z M68 70 Q80 80 78 88 Q68 84 62 74 Z" fill="currentColor" />
+      <ellipse cx="50" cy="52" rx="24" ry="30" fill="currentColor" />
+      <path d="M50 30 L60 40 L60 56 L50 66 L40 56 L40 40 Z M50 22 V30 M60 40 L72 34 M40 40 L28 34 M60 56 L72 64 M40 56 L28 64 M50 66 V80" stroke="#ffffff" strokeWidth="2" opacity="0.45" fill="none" />
+    </Svg>
+  );
+}
+
+/** Stingray (hard): turtle-like top view, wide diamond body and whip tail. */
+function Stingray() {
+  return (
+    <Svg>
+      <path d="M50 12 Q74 26 96 44 Q74 60 54 66 L50 70 L46 66 Q26 60 4 44 Q26 26 50 12 Z" fill="currentColor" />
+      <path d="M50 68 Q52 82 60 96" stroke="currentColor" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <circle cx="44" cy="30" r="2.6" fill="#ffffff" />
+      <circle cx="56" cy="30" r="2.6" fill="#ffffff" />
+      <path d="M30 44 Q50 52 70 44" stroke="#ffffff" strokeWidth="2" opacity="0.4" fill="none" />
+    </Svg>
+  );
+}
+
+const STARFISH = 'M50 6 L61 36 L94 38 L68 58 L77 92 L50 72 L23 92 L32 58 L6 38 L39 36 Z';
+function Starfish() {
+  return (
+    <Svg>
+      <path d={STARFISH} fill="currentColor" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
+      {[[50, 22], [74, 42], [64, 74], [36, 74], [26, 42], [50, 50]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="#ffffff" opacity="0.5" />
+      ))}
+    </Svg>
+  );
+}
+
+function StarfishOutline() {
+  return (
+    <Svg>
+      <path d={STARFISH} fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
+function SeaBackdrop() {
+  return (
+    <Backdrop opacity={0.42}>
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4fc3e8" />
+          <stop offset="1" stopColor="#0b5e8a" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#sea)" />
+      {[10, 30, 70, 88].map((x) => (
+        <polygon key={x} points={`${x},0 ${x + 6},0 ${x - 10},70 ${x - 14},70`} fill="#ffffff" opacity="0.12" />
+      ))}
+      <path d="M0 90 Q25 84 50 90 T100 88 V100 H0 Z" fill="#e8d3a0" />
+      <path d="M6 92 Q2 80 8 70 Q4 62 9 52 M12 92 Q16 80 11 70 M92 92 Q96 82 90 72 Q95 64 90 56" stroke="#2f8f5b" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {[[20, 20], [24, 14], [80, 30], [84, 22], [16, 60]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4" fill="none" stroke="#ffffff" strokeWidth="0.6" />
+      ))}
+    </Backdrop>
+  );
+}
+
+// ---------- outer space ----------
+
+/** Rocket: upright body, pointed nose, round window and fins. */
+function Rocket() {
+  return (
+    <Svg>
+      <path d="M50 4 Q66 20 66 50 V72 H34 V50 Q34 20 50 4 Z" fill="currentColor" />
+      <path d="M34 54 L18 76 L34 72 Z M66 54 L82 76 L66 72 Z" fill="currentColor" />
+      <path d="M40 72 H60 L56 84 H44 Z" fill="currentColor" />
+      <circle cx="50" cy="36" r="8" fill="#ffffff" opacity="0.75" />
+      <circle cx="50" cy="36" r="8" fill="none" stroke={DARK} strokeWidth="2" opacity="0.4" />
+    </Svg>
+  );
+}
+
+/** Space shuttle (hard): upright like the rocket, with wide delta wings. */
+function Shuttle() {
+  return (
+    <Svg>
+      <path d="M50 4 Q60 14 60 34 L86 78 L60 76 L58 88 H42 L40 76 L14 78 L40 34 Q40 14 50 4 Z" fill="currentColor" />
+      <path d="M45 20 Q50 14 55 20 L55 26 H45 Z" fill="#ffffff" opacity="0.7" />
+      <path d="M50 34 V70" stroke="#ffffff" strokeWidth="2" opacity="0.35" />
+    </Svg>
+  );
+}
+
+/** Satellite: body with two gridded solar panels and a dish. */
+function Satellite() {
+  return (
+    <Svg>
+      <rect x="38" y="36" width="24" height="28" rx="3" fill="currentColor" />
+      <rect x="4" y="40" width="30" height="20" fill="currentColor" />
+      <rect x="66" y="40" width="30" height="20" fill="currentColor" />
+      <path d="M14 40 V60 M24 40 V60 M4 50 H34 M76 40 V60 M86 40 V60 M66 50 H96" stroke="#ffffff" strokeWidth="1.6" opacity="0.5" />
+      <path d="M34 50 H38 M62 50 H66" stroke="currentColor" strokeWidth="3" />
+      <path d="M40 36 Q50 18 60 36 Z" fill="currentColor" />
+      <path d="M50 28 V16" stroke="currentColor" strokeWidth="2.5" />
+      <circle cx="50" cy="14" r="3" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Flying saucer (hard): wide like the satellite, domed with lights. */
+function Saucer() {
+  return (
+    <Svg>
+      <path d="M32 46 Q34 24 50 24 Q66 24 68 46 Z" fill="currentColor" />
+      <path d="M36 44 Q38 30 50 30 Q56 30 60 36" stroke="#ffffff" strokeWidth="2.5" opacity="0.5" fill="none" />
+      <ellipse cx="50" cy="52" rx="44" ry="12" fill="currentColor" />
+      {[20, 35, 50, 65, 80].map((x) => (
+        <circle key={x} cx={x} cy="53" r="2.6" fill="#ffffff" opacity="0.7" />
+      ))}
+      <path d="M36 62 L30 74 M64 62 L70 74" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function Planet() {
+  return (
+    <Svg>
+      <path d="M8 60 Q4 46 50 40 Q96 34 92 48" stroke="currentColor" strokeWidth="5" fill="none" opacity="0.6" />
+      <circle cx="50" cy="50" r="26" fill="currentColor" />
+      <path d="M30 40 Q50 34 70 38 M26 54 Q50 48 74 52" stroke="#ffffff" strokeWidth="2" opacity="0.3" fill="none" />
+      <path d="M92 48 Q96 62 50 66 Q4 70 8 60" stroke="currentColor" strokeWidth="5" fill="none" />
+    </Svg>
+  );
+}
+
+function PlanetOutline() {
+  return (
+    <Svg>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="5" />
+      <ellipse cx="50" cy="53" rx="44" ry="12" fill="none" stroke="currentColor" strokeWidth="4" transform="rotate(-8 50 53)" />
+    </Svg>
+  );
+}
+
+function SpaceBackdrop() {
+  const stars: [number, number, number][] = [
+    [8, 8, 0.9], [22, 18, 0.6], [36, 6, 0.8], [62, 10, 0.6], [78, 20, 1], [92, 8, 0.7], [12, 34, 0.7], [88, 38, 0.6],
+    [6, 62, 0.8], [94, 60, 0.9], [18, 84, 0.6], [40, 92, 0.8], [64, 88, 0.6], [30, 28, 0.5], [70, 30, 0.5],
+  ];
+  return (
+    <Backdrop opacity={0.5}>
+      <defs>
+        <radialGradient id="neb" cx="0.2" cy="0.25" r="0.5">
+          <stop offset="0" stopColor="#8a5cf6" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#8a5cf6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="100" height="100" fill="#0e1330" />
+      <rect width="100" height="100" fill="url(#neb)" />
+      {stars.map(([x, y, r]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#ffffff" />
+      ))}
+      <circle cx="86" cy="86" r="10" fill="#d9dce6" />
+      <circle cx="82" cy="83" r="2" fill="#b7bccb" />
+      <circle cx="89" cy="90" r="1.5" fill="#b7bccb" />
+    </Backdrop>
+  );
+}
+
+// ---------- card suits ----------
+
+function Spade() {
+  return (
+    <Svg>
+      <path d="M50 6 C62 24 90 36 90 58 C90 72 78 80 66 78 C60 77 56 74 53 70 Q54 84 64 94 H36 Q46 84 47 70 C44 74 40 77 34 78 C22 80 10 72 10 58 C10 36 38 24 50 6 Z" fill="currentColor" />
+    </Svg>
+  );
+}
+
+function Club() {
+  return (
+    <Svg>
+      <circle cx="50" cy="26" r="19" fill="currentColor" />
+      <circle cx="28" cy="58" r="19" fill="currentColor" />
+      <circle cx="72" cy="58" r="19" fill="currentColor" />
+      <circle cx="50" cy="52" r="10" fill="currentColor" />
+      <path d="M47 56 Q46 82 36 94 H64 Q54 82 53 56 Z" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Acorn (hard) — a real suit on German playing cards. */
+function AcornPip() {
+  return (
+    <Svg>
+      <path d="M50 4 Q54 8 52 16" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <path d="M16 40 Q16 16 50 16 Q84 16 84 40 Z" fill="currentColor" />
+      <path d="M24 30 H76 M20 37 H80" stroke="#ffffff" strokeWidth="2" opacity="0.4" />
+      <path d="M22 40 H78 Q78 76 50 94 Q22 76 22 40 Z" fill="currentColor" />
+      <ellipse cx="38" cy="56" rx="4" ry="10" fill="#ffffff" opacity="0.35" />
+    </Svg>
+  );
+}
+
+/** Leaf (hard) — the German "green" suit, shaped much like a spade. */
+function LeafPip() {
+  return (
+    <Svg>
+      <path d="M50 4 C64 20 90 34 86 58 C83 74 66 80 54 74 L52 74 L50 96 L48 74 L46 74 C34 80 17 74 14 58 C10 34 36 20 50 4 Z" fill="currentColor" />
+      <path d="M50 14 V72 M50 34 L36 26 M50 34 L64 26 M50 50 L30 42 M50 50 L70 42 M50 64 L34 60 M50 64 L66 60" stroke="#ffffff" strokeWidth="2" opacity="0.45" fill="none" />
+    </Svg>
+  );
+}
+
+const HEART = 'M50 90 C42 82 8 60 8 34 C8 18 20 8 32 8 C42 8 48 14 50 22 C52 14 58 8 68 8 C80 8 92 18 92 34 C92 60 58 82 50 90 Z';
+function Heart() {
+  return (
+    <Svg>
+      <path d={HEART} fill="currentColor" />
+      <ellipse cx="28" cy="28" rx="6" ry="9" fill="#ffffff" opacity="0.3" transform="rotate(-30 28 28)" />
+    </Svg>
+  );
+}
+
+function HeartOutline() {
+  return (
+    <Svg>
+      <path d={HEART} fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" transform="translate(5 5) scale(0.9)" />
+    </Svg>
+  );
+}
+
+function FeltBackdrop() {
+  return (
+    <Backdrop opacity={0.42}>
+      <defs>
+        <radialGradient id="felt" cx="0.5" cy="0.5" r="0.7">
+          <stop offset="0" stopColor="#2f8a55" />
+          <stop offset="1" stopColor="#17573a" />
+        </radialGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#felt)" />
+      <rect x="3" y="3" width="94" height="94" rx="8" fill="none" stroke="#c9a54a" strokeWidth="0.8" />
+      <g transform="rotate(-14 12 14)">
+        <rect x="4" y="4" width="16" height="22" rx="2" fill="#fafafa" />
+      </g>
+      <g transform="rotate(12 88 86)">
+        <rect x="80" y="76" width="16" height="22" rx="2" fill="#fafafa" />
+      </g>
+      {[[88, 12, '#d64545'], [82, 16, '#3a6fd8'], [12, 88, '#f2f2f2']].map(([x, y, c]) => (
+        <g key={`${x}`}>
+          <circle cx={Number(x)} cy={Number(y)} r="5" fill={String(c)} />
+          <circle cx={Number(x)} cy={Number(y)} r="3" fill="none" stroke="#ffffff" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
+        </g>
+      ))}
+    </Backdrop>
+  );
+}
+
+// ---------- butterflies ----------
+
+/** Shared butterfly outline; the wing pattern is the only difference. */
+function ButterflyBase({ children }: { children?: React.ReactNode }) {
+  return (
+    <Svg>
+      <path d="M48 44 Q30 6 12 18 Q2 30 16 46 Q28 54 48 50 Z" fill="currentColor" />
+      <path d="M52 44 Q70 6 88 18 Q98 30 84 46 Q72 54 52 50 Z" fill="currentColor" />
+      <path d="M47 52 Q26 56 20 72 Q22 86 36 80 Q46 72 48 56 Z" fill="currentColor" />
+      <path d="M53 52 Q74 56 80 72 Q78 86 64 80 Q54 72 52 56 Z" fill="currentColor" />
+      {children}
+      <ellipse cx="50" cy="52" rx="3.5" ry="22" fill={DARK} />
+      <path d="M49 32 Q44 18 38 14 M51 32 Q56 18 62 14" stroke={DARK} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+const W = '#ffffff';
+function ButterflySpots() {
+  return (
+    <ButterflyBase>
+      {[[26, 28, 5], [20, 40, 3.5], [74, 28, 5], [80, 40, 3.5], [32, 70, 4], [68, 70, 4]].map(([x, y, r]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={W} opacity="0.65" />
+      ))}
+    </ButterflyBase>
+  );
+}
+
+function ButterflyStripes() {
+  return (
+    <ButterflyBase>
+      <path d="M20 22 L40 44 M28 16 L46 40 M80 22 L60 44 M72 16 L54 40 M26 62 L42 76 M74 62 L58 76" stroke={W} strokeWidth="3.5" opacity="0.65" strokeLinecap="round" />
+    </ButterflyBase>
+  );
+}
+
+function ButterflyEyes() {
+  return (
+    <ButterflyBase>
+      {[[28, 30], [72, 30]].map(([x, y]) => (
+        <g key={x}>
+          <circle cx={x} cy={y} r="9" fill={W} opacity="0.7" />
+          <circle cx={x} cy={y} r="4.5" fill={DARK} />
+        </g>
+      ))}
+      <circle cx="34" cy="70" r="3.5" fill={W} opacity="0.65" />
+      <circle cx="66" cy="70" r="3.5" fill={W} opacity="0.65" />
+    </ButterflyBase>
+  );
+}
+
+function ButterflyChecks() {
+  const sq: [number, number][] = [
+    [18, 24], [30, 24], [24, 34], [36, 34], [18, 44], [30, 44],
+    [70, 24], [82, 24], [64, 34], [76, 34], [70, 44], [82, 44],
+    [28, 64], [36, 72], [62, 64], [54, 72],
+  ];
+  return (
+    <ButterflyBase>
+      {sq.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x - 3.5} y={y - 3.5} width="7" height="7" fill={W} opacity="0.65" />
+      ))}
+    </ButterflyBase>
+  );
+}
+
+function Blossom() {
+  const petals = [0, 72, 144, 216, 288];
+  return (
+    <Svg>
+      {petals.map((a) => (
+        <ellipse key={a} cx="50" cy="26" rx="14" ry="20" fill="currentColor" transform={`rotate(${a} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="11" fill="#f6c343" />
+      <circle cx="50" cy="50" r="11" fill="none" stroke={DARK} strokeWidth="1.5" opacity="0.3" />
+    </Svg>
+  );
+}
+
+function BlossomOutline() {
+  const petals = [0, 72, 144, 216, 288];
+  return (
+    <Svg>
+      {petals.map((a) => (
+        <ellipse key={a} cx="50" cy="27" rx="12" ry="18" fill="none" stroke="currentColor" strokeWidth="4.5" transform={`rotate(${a} 50 50)`} />
+      ))}
+    </Svg>
+  );
+}
+
+function MeadowBackdrop() {
+  return (
+    <Backdrop>
+      <defs>
+        <linearGradient id="m-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#cdeffd" />
+          <stop offset="1" stopColor="#fdf6e3" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="70" fill="url(#m-sky)" />
+      <path d="M0 70 Q30 62 60 68 T100 66 V100 H0 Z" fill="#a8d672" />
+      {[[8, 80, '#f28ab2'], [18, 90, '#ffd166'], [84, 82, '#b99af2'], [92, 92, '#f28ab2'], [70, 94, '#ffd166'], [30, 94, '#b99af2']].map(([x, y, c]) => (
+        <circle key={`${x}-${y}`} cx={Number(x)} cy={Number(y)} r="2.2" fill={String(c)} />
+      ))}
+      <path d="M0 6 Q8 2 14 8 M86 10 Q92 4 100 8" stroke="#ffffff" strokeWidth="2" fill="none" />
+    </Backdrop>
+  );
+}
+
 // ---------- registry ----------
 
 export const SCENES: SceneDef[] = [
@@ -413,6 +925,76 @@ export const SCENES: SceneDef[] = [
     defaultCentral: '#7aa82e',
     defaultTarget: '#c1121f',
     words: { centreDesc: 'an apple or a pear', centreKind: 'fruit', target: 'cherries', targetLong: 'a bunch of cherries', decoys: 'outlined cherries' },
+  },
+  {
+    id: 'birds',
+    label: 'Birdwatching',
+    variants: 1,
+    hardVariants: 1,
+    Central: pick4([Robin, Cardinal, Sparrow, BlueJay]),
+    names: () => ['Robin', 'Cardinal', 'Sparrow', 'Blue jay'],
+    Target: Birdhouse,
+    Decoy: BirdhouseOutline,
+    Backdrop: BirdBackdrop,
+    defaultCentral: '#b5452e',
+    defaultTarget: '#7a4f2a',
+    words: { centreDesc: 'a robin or a cardinal', centreKind: 'bird', target: 'birdhouse', targetLong: 'a solid birdhouse', decoys: 'outlined birdhouses' },
+  },
+  {
+    id: 'sea',
+    label: 'Under the sea',
+    variants: 1,
+    hardVariants: 1,
+    Central: pick4([Fish, Turtle, Angelfish, Stingray]),
+    names: () => ['Fish', 'Turtle', 'Angelfish', 'Stingray'],
+    Target: Starfish,
+    Decoy: StarfishOutline,
+    Backdrop: SeaBackdrop,
+    defaultCentral: '#e2722b',
+    defaultTarget: '#e0457b',
+    words: { centreDesc: 'a fish or a turtle', centreKind: 'sea creature', target: 'starfish', targetLong: 'a solid starfish', decoys: 'outlined starfish' },
+  },
+  {
+    id: 'space',
+    label: 'Outer space',
+    variants: 1,
+    hardVariants: 1,
+    Central: pick4([Rocket, Satellite, Shuttle, Saucer]),
+    names: () => ['Rocket', 'Satellite', 'Space shuttle', 'Flying saucer'],
+    Target: Planet,
+    Decoy: PlanetOutline,
+    Backdrop: SpaceBackdrop,
+    defaultCentral: '#5b6ee1',
+    defaultTarget: '#f08a24',
+    words: { centreDesc: 'a rocket or a satellite', centreKind: 'spacecraft', target: 'planet', targetLong: 'a solid ringed planet', decoys: 'hollow planets' },
+  },
+  {
+    id: 'cards',
+    label: 'Card suits',
+    variants: 1,
+    hardVariants: 1,
+    Central: pick4([Spade, Club, AcornPip, LeafPip]),
+    names: () => ['Spade', 'Club', 'Acorn', 'Leaf'],
+    Target: Heart,
+    Decoy: HeartOutline,
+    Backdrop: FeltBackdrop,
+    defaultCentral: '#1d1d1f',
+    defaultTarget: '#d62839',
+    words: { centreDesc: 'a spade or a club', centreKind: 'suit', target: 'heart', targetLong: 'a solid heart', decoys: 'outlined hearts' },
+  },
+  {
+    id: 'butterflies',
+    label: 'Butterflies',
+    variants: 1,
+    hardVariants: 1,
+    Central: pick4([ButterflySpots, ButterflyStripes, ButterflyEyes, ButterflyChecks]),
+    names: () => ['Spotted', 'Striped', 'Eyespots', 'Checkered'],
+    Target: Blossom,
+    Decoy: BlossomOutline,
+    Backdrop: MeadowBackdrop,
+    defaultCentral: '#c2378a',
+    defaultTarget: '#f08a24',
+    words: { centreDesc: 'a spotted or a striped butterfly', centreKind: 'butterfly', target: 'flower', targetLong: 'a solid flower', decoys: 'outlined flowers' },
   },
 ];
 

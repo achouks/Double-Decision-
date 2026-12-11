@@ -105,9 +105,30 @@ export interface Settings {
   hard: boolean;
 }
 
-export type SceneId = 'shapes' | 'road' | 'garden' | 'fruit' | 'surprise';
+export type SceneId =
+  | 'shapes'
+  | 'road'
+  | 'garden'
+  | 'fruit'
+  | 'birds'
+  | 'sea'
+  | 'space'
+  | 'cards'
+  | 'butterflies'
+  | 'surprise';
 
-export const SCENE_IDS: readonly SceneId[] = ['shapes', 'road', 'garden', 'fruit', 'surprise'];
+export const SCENE_IDS: readonly SceneId[] = [
+  'shapes',
+  'road',
+  'garden',
+  'fruit',
+  'birds',
+  'sea',
+  'space',
+  'cards',
+  'butterflies',
+  'surprise',
+];
 
 /** A saved scene this edition doesn't have (e.g. from another edition) falls back to Shapes. */
 export function validScene(id: unknown): SceneId {

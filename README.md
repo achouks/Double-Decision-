@@ -19,8 +19,8 @@ that browser, so use the same browser each time and don't move or rename the fil
 
 ## Features
 
-- **5 scene options:** Shapes, Road trip, Garden, Fruit stand, and **Surprise me**
-  (a random scene each level).
+- **10 scene options:** Shapes, Road trip, Garden, Fruit stand, Birdwatching, Under the
+  sea, Outer space, Card suits, Butterflies, and **Surprise me** (a random scene each level).
 - **Hard mode:** 4 look-alike choices in the centre instead of 2, in every scene.
   Best times are kept separately.
 - **Themed masks:** the post-stimulus flash is made of each scene's own items.
