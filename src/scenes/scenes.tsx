@@ -362,72 +362,75 @@ const pick4 = (items: (() => ReactElement)[]) =>
 
 // ---------- birdwatching ----------
 
-function BirdLegs() {
-  return <path d="M40 76 L38 88 M50 76 L52 88" stroke={DARK} strokeWidth="2.5" strokeLinecap="round" />;
+function Legs({ x1, x2, y, len = 12 }: { x1: number; x2: number; y: number; len?: number }) {
+  return <path d={`M${x1} ${y} L${x1 - 2} ${y + len} M${x2} ${y} L${x2 + 1} ${y + len}`} stroke={DARK} strokeWidth="2.6" strokeLinecap="round" />;
 }
 
-/** Robin: round body, round head, short tail. */
+/** Robin: plump, perched UPRIGHT, big pale breast, short tail. */
 function Robin() {
   return (
     <Svg>
-      <path d="M22 54 L4 46 L8 62 Z" fill="currentColor" />
-      <ellipse cx="44" cy="58" rx="28" ry="21" fill="currentColor" />
-      <circle cx="70" cy="40" r="14" fill="currentColor" />
-      <ellipse cx="56" cy="64" rx="14" ry="11" fill="#ffffff" opacity="0.3" />
-      <path d="M83 38 L96 42 L83 45 Z" fill="#f2b233" />
-      <circle cx="74" cy="36" r="2.6" fill={DARK} />
-      <path d="M28 52 Q40 44 52 52" stroke="#ffffff" strokeWidth="2" opacity="0.35" fill="none" />
-      <BirdLegs />
+      <path d="M36 78 L24 94 L40 86 Z" fill="currentColor" />
+      <ellipse cx="46" cy="58" rx="24" ry="28" fill="currentColor" transform="rotate(-18 46 58)" />
+      <circle cx="58" cy="24" r="15" fill="currentColor" />
+      <ellipse cx="56" cy="60" rx="14" ry="18" fill="#ffffff" opacity="0.4" transform="rotate(-18 56 60)" />
+      <path d="M72 22 L86 26 L72 30 Z" fill="#f2b233" />
+      <circle cx="63" cy="20" r="2.8" fill={DARK} />
+      <Legs x1={42} x2={52} y={84} len={10} />
     </Svg>
   );
 }
 
-/** Cardinal: like the robin but with a tall pointed crest and a dark face mask. */
+/** Cardinal: tall pointed crest, black face mask, long straight tail. */
 function Cardinal() {
   return (
     <Svg>
-      <path d="M24 56 L2 52 L10 66 Z" fill="currentColor" />
-      <ellipse cx="44" cy="60" rx="27" ry="19" fill="currentColor" />
-      <circle cx="68" cy="42" r="13" fill="currentColor" />
-      <path d="M60 34 L64 12 L76 34 Z" fill="currentColor" />
-      <path d="M72 38 Q80 40 82 48 Q74 50 70 44 Z" fill={DARK} opacity="0.75" />
-      <path d="M80 40 L94 44 L80 48 Z" fill="#f2b233" />
-      <circle cx="71" cy="39" r="2.4" fill="#ffffff" />
-      <BirdLegs />
+      <path d="M30 60 L2 78 L8 86 L34 70 Z" fill="currentColor" />
+      <ellipse cx="46" cy="58" rx="24" ry="18" fill="currentColor" />
+      <circle cx="68" cy="40" r="14" fill="currentColor" />
+      <path d="M58 32 L60 4 L76 30 Z" fill="currentColor" />
+      <path d="M70 36 Q82 38 84 48 Q74 52 68 44 Z" fill={DARK} />
+      <path d="M80 40 L96 44 L80 49 Z" fill="#f2b233" />
+      <circle cx="70" cy="37" r="2.4" fill="#ffffff" />
+      <Legs x1={42} x2={52} y={74} />
     </Svg>
   );
 }
 
-/** Sparrow (hard): robin-like, smaller head, streaked wing. */
+/** Sparrow (hard): small, low and HORIZONTAL, streaked back, stubby tail. */
 function Sparrow() {
   return (
     <Svg>
-      <path d="M22 56 L6 50 L10 64 Z" fill="currentColor" />
-      <ellipse cx="44" cy="58" rx="27" ry="19" fill="currentColor" />
-      <circle cx="69" cy="44" r="11" fill="currentColor" />
-      {[0, 1, 2].map((k) => (
-        <path key={k} d={`M${30 + k * 8} 50 L${38 + k * 8} 62`} stroke="#ffffff" strokeWidth="2.2" opacity="0.5" strokeLinecap="round" />
+      <path d="M18 62 L4 58 L8 70 Z" fill="currentColor" />
+      <ellipse cx="44" cy="64" rx="28" ry="14" fill="currentColor" />
+      <circle cx="74" cy="56" r="11" fill="currentColor" />
+      {[0, 1, 2, 3].map((k) => (
+        <path key={k} d={`M${26 + k * 9} 56 L${33 + k * 9} 66`} stroke="#ffffff" strokeWidth="2.6" opacity="0.6" strokeLinecap="round" />
       ))}
-      <path d="M79 42 L88 45 L79 48 Z" fill="#f2b233" />
-      <circle cx="72" cy="41" r="2.2" fill={DARK} />
-      <BirdLegs />
+      <path d="M84 54 L92 57 L84 60 Z" fill="#f2b233" />
+      <circle cx="77" cy="53" r="2.3" fill={DARK} />
+      <path d="M70 60 Q76 64 82 60" stroke="#ffffff" strokeWidth="2" opacity="0.5" fill="none" />
+      <Legs x1={40} x2={50} y={76} len={9} />
     </Svg>
   );
 }
 
-/** Blue jay (hard): cardinal-like crest swept back, barred long tail, pale face. */
+/** Blue jay (hard): crest swept BACK, white face and wing bars, very long barred tail. */
 function BlueJay() {
   return (
     <Svg>
-      <path d="M24 54 L2 58 L6 68 L26 62 Z" fill="currentColor" />
-      <path d="M8 58 L10 66 M14 57 L15 65" stroke="#ffffff" strokeWidth="1.8" opacity="0.5" />
-      <ellipse cx="44" cy="58" rx="26" ry="19" fill="currentColor" />
-      <circle cx="68" cy="42" r="13" fill="currentColor" />
-      <path d="M58 36 L48 18 L70 32 Z" fill="currentColor" />
-      <ellipse cx="72" cy="46" rx="8" ry="6" fill="#ffffff" opacity="0.55" />
-      <path d="M80 40 L93 44 L80 47 Z" fill={DARK} />
-      <circle cx="71" cy="39" r="2.3" fill={DARK} />
-      <BirdLegs />
+      <path d="M28 56 L0 50 L2 64 L30 66 Z" fill="currentColor" />
+      {[6, 12, 18].map((x) => (
+        <path key={x} d={`M${x} 52 L${x} 64`} stroke="#ffffff" strokeWidth="2" opacity="0.6" />
+      ))}
+      <ellipse cx="48" cy="58" rx="24" ry="17" fill="currentColor" />
+      <path d="M38 52 L60 52 M40 58 L60 58" stroke="#ffffff" strokeWidth="2.4" opacity="0.6" />
+      <circle cx="72" cy="40" r="13" fill="currentColor" />
+      <path d="M66 32 L40 18 L64 26 Z" fill="currentColor" />
+      <ellipse cx="76" cy="45" rx="9" ry="7" fill="#ffffff" opacity="0.7" />
+      <path d="M84 38 L97 41 L84 44 Z" fill={DARK} />
+      <circle cx="75" cy="37" r="2.4" fill={DARK} />
+      <Legs x1={44} x2={54} y={73} />
     </Svg>
   );
 }
@@ -695,43 +698,43 @@ function Club() {
   );
 }
 
-/** Acorn (hard) — a real suit on German playing cards. */
-function AcornPip() {
+/** Diamond (hard) — completes the standard deck. */
+function DiamondPip() {
   return (
     <Svg>
-      <path d="M50 4 Q54 8 52 16" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M16 40 Q16 16 50 16 Q84 16 84 40 Z" fill="currentColor" />
-      <path d="M24 30 H76 M20 37 H80" stroke="#ffffff" strokeWidth="2" opacity="0.4" />
-      <path d="M22 40 H78 Q78 76 50 94 Q22 76 22 40 Z" fill="currentColor" />
-      <ellipse cx="38" cy="56" rx="4" ry="10" fill="#ffffff" opacity="0.35" />
+      <path d="M50 4 Q64 30 86 50 Q64 70 50 96 Q36 70 14 50 Q36 30 50 4 Z" fill="currentColor" />
     </Svg>
   );
 }
 
-/** Leaf (hard) — the German "green" suit, shaped much like a spade. */
-function LeafPip() {
+/** Heart (hard) — completes the standard deck. */
+function HeartPip() {
   return (
     <Svg>
-      <path d="M50 4 C64 20 90 34 86 58 C83 74 66 80 54 74 L52 74 L50 96 L48 74 L46 74 C34 80 17 74 14 58 C10 34 36 20 50 4 Z" fill="currentColor" />
-      <path d="M50 14 V72 M50 34 L36 26 M50 34 L64 26 M50 50 L30 42 M50 50 L70 42 M50 64 L34 60 M50 64 L66 60" stroke="#ffffff" strokeWidth="2" opacity="0.45" fill="none" />
+      <path d={HEART} fill="currentColor" />
     </Svg>
   );
 }
 
 const HEART = 'M50 90 C42 82 8 60 8 34 C8 18 20 8 32 8 C42 8 48 14 50 22 C52 14 58 8 68 8 C80 8 92 18 92 34 C92 60 58 82 50 90 Z';
-function Heart() {
+/** Poker chip target: solid disc with edge stripes. */
+function Chip() {
   return (
     <Svg>
-      <path d={HEART} fill="currentColor" />
-      <ellipse cx="28" cy="28" rx="6" ry="9" fill="#ffffff" opacity="0.3" transform="rotate(-30 28 28)" />
+      <circle cx="50" cy="50" r="40" fill="currentColor" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <rect key={a} x="46" y="10" width="8" height="12" rx="1.5" fill="#ffffff" opacity="0.85" transform={`rotate(${a} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="22" fill="none" stroke="#ffffff" strokeWidth="3" opacity="0.7" strokeDasharray="5 4" />
     </Svg>
   );
 }
 
-function HeartOutline() {
+function ChipOutline() {
   return (
     <Svg>
-      <path d={HEART} fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" transform="translate(5 5) scale(0.9)" />
+      <circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" strokeWidth="6" />
+      <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" strokeWidth="3" />
     </Svg>
   );
 }
@@ -753,26 +756,38 @@ function FeltBackdrop() {
       <g transform="rotate(12 88 86)">
         <rect x="80" y="76" width="16" height="22" rx="2" fill="#fafafa" />
       </g>
-      {[[88, 12, '#d64545'], [82, 16, '#3a6fd8'], [12, 88, '#f2f2f2']].map(([x, y, c]) => (
-        <g key={`${x}`}>
-          <circle cx={Number(x)} cy={Number(y)} r="5" fill={String(c)} />
-          <circle cx={Number(x)} cy={Number(y)} r="3" fill="none" stroke="#ffffff" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
-        </g>
-      ))}
     </Backdrop>
   );
 }
 
 // ---------- butterflies ----------
 
-/** Shared butterfly outline; the wing pattern is the only difference. */
-function ButterflyBase({ children }: { children?: React.ReactNode }) {
+type WingShape = 'round' | 'swallow' | 'broad' | 'pointed';
+
+const WINGS: Record<WingShape, string> = {
+  // Round: soft, rounded upper and lower wings.
+  round:
+    'M48 44 Q30 8 14 18 Q2 30 16 46 Q28 54 48 50 Z M52 44 Q70 8 86 18 Q98 30 84 46 Q72 54 52 50 Z ' +
+    'M47 52 Q26 56 22 70 Q24 84 36 80 Q46 72 48 56 Z M53 52 Q74 56 78 70 Q76 84 64 80 Q54 72 52 56 Z',
+  // Swallowtail: angular upper wings, lower wings ending in long tails.
+  swallow:
+    'M48 44 L22 10 L6 22 L18 44 Q30 52 48 50 Z M52 44 L78 10 L94 22 L82 44 Q70 52 52 50 Z ' +
+    'M47 52 Q28 56 26 68 L30 96 L38 74 Q46 66 48 56 Z M53 52 Q72 56 74 68 L70 96 L62 74 Q54 66 52 56 Z',
+  // Broad: wide moth-like wings, one big curve on each side.
+  broad:
+    'M48 40 Q20 12 4 30 Q0 52 14 62 Q30 70 48 58 Z M52 40 Q80 12 96 30 Q100 52 86 62 Q70 70 52 58 Z ' +
+    'M47 60 Q34 70 32 82 Q40 88 48 72 Z M53 60 Q66 70 68 82 Q60 88 52 72 Z',
+  // Pointed: narrow upper wings that sweep up to points.
+  pointed:
+    'M48 44 Q38 24 26 4 Q18 24 22 40 Q30 50 48 50 Z M52 44 Q62 24 74 4 Q82 24 78 40 Q70 50 52 50 Z ' +
+    'M47 52 Q30 54 18 66 Q26 80 38 76 Q46 70 48 56 Z M53 52 Q70 54 82 66 Q74 80 62 76 Q54 70 52 56 Z',
+};
+
+/** Butterfly: each type has its own wing shape AND its own pattern. */
+function ButterflyBase({ shape, children }: { shape: WingShape; children?: React.ReactNode }) {
   return (
     <Svg>
-      <path d="M48 44 Q30 6 12 18 Q2 30 16 46 Q28 54 48 50 Z" fill="currentColor" />
-      <path d="M52 44 Q70 6 88 18 Q98 30 84 46 Q72 54 52 50 Z" fill="currentColor" />
-      <path d="M47 52 Q26 56 20 72 Q22 86 36 80 Q46 72 48 56 Z" fill="currentColor" />
-      <path d="M53 52 Q74 56 80 72 Q78 86 64 80 Q54 72 52 56 Z" fill="currentColor" />
+      <path d={WINGS[shape]} fill="currentColor" />
       {children}
       <ellipse cx="50" cy="52" rx="3.5" ry="22" fill={DARK} />
       <path d="M49 32 Q44 18 38 14 M51 32 Q56 18 62 14" stroke={DARK} strokeWidth="1.8" fill="none" strokeLinecap="round" />
@@ -783,7 +798,7 @@ function ButterflyBase({ children }: { children?: React.ReactNode }) {
 const W = '#ffffff';
 function ButterflySpots() {
   return (
-    <ButterflyBase>
+    <ButterflyBase shape="round">
       {[[26, 28, 5], [20, 40, 3.5], [74, 28, 5], [80, 40, 3.5], [32, 70, 4], [68, 70, 4]].map(([x, y, r]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={W} opacity="0.65" />
       ))}
@@ -793,37 +808,34 @@ function ButterflySpots() {
 
 function ButterflyStripes() {
   return (
-    <ButterflyBase>
-      <path d="M20 22 L40 44 M28 16 L46 40 M80 22 L60 44 M72 16 L54 40 M26 62 L42 76 M74 62 L58 76" stroke={W} strokeWidth="3.5" opacity="0.65" strokeLinecap="round" />
+    <ButterflyBase shape="swallow">
+      <path d="M16 22 L36 46 M26 16 L44 42 M84 22 L64 46 M74 16 L56 42 M30 64 L34 84 M70 64 L66 84" stroke={W} strokeWidth="3.5" opacity="0.65" strokeLinecap="round" />
     </ButterflyBase>
   );
 }
 
 function ButterflyEyes() {
   return (
-    <ButterflyBase>
-      {[[28, 30], [72, 30]].map(([x, y]) => (
+    <ButterflyBase shape="broad">
+      {[[24, 38], [76, 38]].map(([x, y]) => (
         <g key={x}>
-          <circle cx={x} cy={y} r="9" fill={W} opacity="0.7" />
-          <circle cx={x} cy={y} r="4.5" fill={DARK} />
+          <circle cx={x} cy={y} r="10" fill={W} opacity="0.75" />
+          <circle cx={x} cy={y} r="5" fill={DARK} />
         </g>
       ))}
-      <circle cx="34" cy="70" r="3.5" fill={W} opacity="0.65" />
-      <circle cx="66" cy="70" r="3.5" fill={W} opacity="0.65" />
     </ButterflyBase>
   );
 }
 
 function ButterflyChecks() {
   const sq: [number, number][] = [
-    [18, 24], [30, 24], [24, 34], [36, 34], [18, 44], [30, 44],
-    [70, 24], [82, 24], [64, 34], [76, 34], [70, 44], [82, 44],
-    [28, 64], [36, 72], [62, 64], [54, 72],
+    [28, 16], [30, 28], [24, 38], [36, 40], [72, 16], [70, 28], [76, 38], [64, 40],
+    [26, 64], [36, 70], [74, 64], [64, 70],
   ];
   return (
-    <ButterflyBase>
+    <ButterflyBase shape="pointed">
       {sq.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x - 3.5} y={y - 3.5} width="7" height="7" fill={W} opacity="0.65" />
+        <rect key={`${x}-${y}`} x={x - 3.5} y={y - 3.5} width="7" height="7" fill={W} opacity="0.7" />
       ))}
     </ButterflyBase>
   );
@@ -950,7 +962,7 @@ export const SCENES: SceneDef[] = [
     Target: Starfish,
     Decoy: StarfishOutline,
     Backdrop: SeaBackdrop,
-    defaultCentral: '#e2722b',
+    defaultCentral: '#13a8a8',
     defaultTarget: '#e0457b',
     words: { centreDesc: 'a fish or a turtle', centreKind: 'sea creature', target: 'starfish', targetLong: 'a solid starfish', decoys: 'outlined starfish' },
   },
@@ -973,14 +985,14 @@ export const SCENES: SceneDef[] = [
     label: 'Card suits',
     variants: 1,
     hardVariants: 1,
-    Central: pick4([Spade, Club, AcornPip, LeafPip]),
-    names: () => ['Spade', 'Club', 'Acorn', 'Leaf'],
-    Target: Heart,
-    Decoy: HeartOutline,
+    Central: pick4([Spade, Club, DiamondPip, HeartPip]),
+    names: () => ['Spade', 'Club', 'Diamond', 'Heart'],
+    Target: Chip,
+    Decoy: ChipOutline,
     Backdrop: FeltBackdrop,
     defaultCentral: '#1d1d1f',
-    defaultTarget: '#d62839',
-    words: { centreDesc: 'a spade or a club', centreKind: 'suit', target: 'heart', targetLong: 'a solid heart', decoys: 'outlined hearts' },
+    defaultTarget: '#c62828',
+    words: { centreDesc: 'a spade or a club', centreKind: 'suit', target: 'poker chip', targetLong: 'a solid poker chip', decoys: 'outlined chips' },
   },
   {
     id: 'butterflies',
@@ -993,7 +1005,7 @@ export const SCENES: SceneDef[] = [
     Decoy: BlossomOutline,
     Backdrop: MeadowBackdrop,
     defaultCentral: '#c2378a',
-    defaultTarget: '#f08a24',
+    defaultTarget: '#3f9b4f',
     words: { centreDesc: 'a spotted or a striped butterfly', centreKind: 'butterfly', target: 'flower', targetLong: 'a solid flower', decoys: 'outlined flowers' },
   },
 ];
