@@ -74,6 +74,22 @@ export interface StageBest {
   achievedAt: number;
 }
 
+export interface TrainingPlan {
+  /** First day of the plan, YYYY-MM-DD (local). */
+  startDate: string;
+  /** Minutes of play that make a day count as a session. */
+  minutesPerSession: number;
+}
+
+/** One finished level with a measured threshold, for the progress chart. */
+export interface ProgressPoint {
+  id: string;
+  at: number;
+  stage: number;
+  ms: number;
+  hard: boolean;
+}
+
 export interface Player {
   totalAttempts: number;
   lastAttemptDate: string | null;
@@ -83,6 +99,10 @@ export interface Player {
   bestThresholdByStage: Record<number, StageBest>;
   /** Per-stage best threshold in Hard mode (4 centre choices). */
   bestHardByStage: Record<number, StageBest>;
+  /** Threshold of every finished level, oldest first (for the progress chart). */
+  progress: ProgressPoint[];
+  /** Minutes of play per local day, YYYY-MM-DD (for the training plan). */
+  playByDay: Record<string, number>;
 }
 
 export type ThemeId = 'light' | 'mono' | 'indigo' | 'forest' | 'amber';
@@ -103,6 +123,11 @@ export interface Settings {
   sound: boolean;
   /** Hard mode: 4 look-alike centre choices instead of 2 (where the scene supports it). */
   hard: boolean;
+  /** Surprise me: draw from every theme, or only the ones in surprisePool. */
+  surpriseMode: 'all' | 'specific';
+  surprisePool: SceneId[];
+  /** ACTIVE-style training plan, or null when not started. */
+  plan: TrainingPlan | null;
 }
 
 export type SceneId =

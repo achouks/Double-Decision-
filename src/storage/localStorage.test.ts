@@ -15,6 +15,9 @@ const sample: PersistedState = {
     targetColor: '',
     sound: false,
     hard: false,
+    surpriseMode: 'all',
+    surprisePool: [],
+    plan: null,
   },
   player: {
     totalAttempts: 3,
@@ -23,6 +26,8 @@ const sample: PersistedState = {
     longestStreak: 2,
     bestThresholdByStage: { 1: { thresholdMs: 120, attemptId: 'abc', achievedAt: 1 } },
     bestHardByStage: {},
+    progress: [],
+    playByDay: {},
   },
   history: [],
 };

@@ -13,6 +13,9 @@ export function createDefaultState(): PersistedState {
       targetColor: '',
       sound: true,
       hard: false,
+      surpriseMode: 'all',
+      surprisePool: [],
+      plan: null,
     },
     player: {
       totalAttempts: 0,
@@ -21,6 +24,8 @@ export function createDefaultState(): PersistedState {
       longestStreak: 0,
       bestThresholdByStage: {},
       bestHardByStage: {},
+      progress: [],
+      playByDay: {},
     },
     history: [],
   };

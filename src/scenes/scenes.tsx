@@ -1016,9 +1016,17 @@ export function getScene(id: SceneId): SceneDef {
 
 /** Resolve the scene for one level: "surprise" picks at random, and
  * multi-variant scenes pick one look-alike set. */
-export function pickScene(id: SceneId, hardWanted = false, random: () => number = Math.random): ActiveScene {
-  // In Hard mode, "Surprise me" only draws from scenes that support it.
-  const pool = hardWanted ? SCENES.filter((s) => s.hardVariants > 0) : SCENES;
+export function pickScene(
+  id: SceneId,
+  hardWanted = false,
+  random: () => number = Math.random,
+  only: readonly SceneId[] = [],
+): ActiveScene {
+  // "Surprise me" draws from the chosen themes (all when none are chosen);
+  // in Hard mode, only from scenes that support it.
+  const chosen = only.length ? SCENES.filter((s) => only.includes(s.id)) : SCENES;
+  const pool0 = chosen.length ? chosen : SCENES;
+  const pool = hardWanted ? pool0.filter((s) => s.hardVariants > 0) : pool0;
   const def = id === 'surprise' ? pool[Math.floor(random() * pool.length)] : getScene(id);
   const hard = hardWanted && def.hardVariants > 0;
   const variant = Math.floor(random() * (hard ? def.hardVariants : def.variants));

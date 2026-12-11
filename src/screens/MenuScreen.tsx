@@ -1,15 +1,20 @@
+import { CORE_SESSIONS, dayKey, planStatus } from '../engine/training';
+import type { TrainingPlan } from '../engine/types';
 import { STAGES, type StageConfig } from '../engine/stages';
 import type { Player } from '../engine/types';
 
 interface Props {
   player: Player;
   hard: boolean;
+  plan: TrainingPlan | null;
+  onPlan: () => void;
+  onProgress: () => void;
   onPickStage: (stageId: number) => void;
   onAbout: () => void;
   onSettings: () => void;
 }
 
-export default function MenuScreen({ player, hard, onPickStage, onAbout, onSettings }: Props) {
+export default function MenuScreen({ player, hard, plan, onPlan, onProgress, onPickStage, onAbout, onSettings }: Props) {
   const bests = hard ? player.bestHardByStage ?? {} : player.bestThresholdByStage;
   return (
     <>
@@ -49,6 +54,18 @@ export default function MenuScreen({ player, hard, onPickStage, onAbout, onSetti
           else on screen. Each stage shortens the time you have to do both.
         </p>
       </header>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: 10, marginBottom: 18 }}>
+        <PlanTile player={player} plan={plan} onClick={onPlan} />
+        <button onClick={onProgress} style={tileStyle}>
+          <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Progress</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-dim)', marginTop: 4 }}>
+            {(player.progress ?? []).length
+              ? `${(player.progress ?? []).length} levels charted`
+              : 'See yourself get faster'}
+          </div>
+        </button>
+      </div>
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {STAGES.map((stage) => (
@@ -138,4 +155,46 @@ function describeStage(stage: StageConfig): string {
   const slots = stage.slotsPerRing === 1 ? 'fixed top slot' : `${stage.slotsPerRing} positions × ${rings}`;
   const distract = stage.distractors === 0 ? 'no clutter' : `${stage.distractors} distractors`;
   return `${slots}, ${distract}`;
+}
+
+const tileStyle: React.CSSProperties = {
+  background: 'var(--surface)',
+  borderRadius: 14,
+  padding: '12px 14px',
+  textAlign: 'left',
+  minHeight: 64,
+};
+
+function PlanTile({ player, plan, onClick }: { player: Player; plan: TrainingPlan | null; onClick: () => void }) {
+  if (!plan) {
+    return (
+      <button onClick={onClick} style={tileStyle}>
+        <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Training plan</div>
+        <div style={{ fontSize: '0.75rem', color: 'var(--fg-dim)', marginTop: 4 }}>Start an ACTIVE-style schedule</div>
+      </button>
+    );
+  }
+  const st = planStatus(plan, player.playByDay ?? {}, dayKey(Date.now()));
+  const pct = Math.min(1, st.todayMinutes / plan.minutesPerSession);
+  const label =
+    st.phase === 'core'
+      ? `Session ${Math.min(st.core.length + (st.todayDone ? 0 : 1), CORE_SESSIONS)} of ${CORE_SESSIONS}`
+      : st.phase === 'rest'
+        ? 'Core done · boosters later'
+        : st.phase === 'done'
+          ? 'Plan complete'
+          : 'Booster sessions';
+  return (
+    <button onClick={onClick} style={tileStyle}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+        <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{label}</span>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: st.todayDone ? 'var(--success)' : 'var(--fg-dim)', whiteSpace: 'nowrap' }}>
+          {st.todayDone ? 'Today ✓' : `${Math.floor(st.todayMinutes)}/${plan.minutesPerSession} min`}
+        </span>
+      </div>
+      <div style={{ height: 6, borderRadius: 999, background: 'var(--surface-deep)', overflow: 'hidden', marginTop: 8 }}>
+        <div style={{ width: `${Math.round(pct * 100)}%`, height: '100%', background: st.todayDone ? 'var(--success)' : 'var(--accent-warm)' }} />
+      </div>
+    </button>
+  );
 }

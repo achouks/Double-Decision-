@@ -24,6 +24,10 @@ that browser, so use the same browser each time and don't move or rename the fil
 - **Hard mode:** 4 look-alike choices in the centre instead of 2, in every scene.
   Best times are kept separately.
 - **Themed masks:** the post-stimulus flash is made of each scene's own items.
+- **Training plan:** an ACTIVE-style schedule (10 core sessions about twice a week, then
+  booster rounds at about 11 and 35 months), with a daily minutes tracker and a calendar.
+- **Progress chart:** threshold over time for each stage, in Classic or Hard mode.
+- **Surprise me picker:** shuffle between all themes, or only the ones you choose.
 - **5 stages:** more target positions, wider spread, and more decoys.
 - Colour choices, sound effects, live streak counter, light and dark themes.
 - Keyboard: `A`/`←` and `L`/`→` in Classic mode, `1`–`4` in Hard mode.

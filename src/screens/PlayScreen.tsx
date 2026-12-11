@@ -22,7 +22,14 @@ export default function PlayScreen({ stageId, settings, onComplete, onQuit }: Pr
   const stage = getStage(stageId);
   const [started, setStarted] = useState(false);
   // One scene per level: "Surprise me" picks here.
-  const [scene] = useState<ActiveScene>(() => pickScene(settings.scene, settings.hard));
+  const [scene] = useState<ActiveScene>(() =>
+    pickScene(
+      settings.scene,
+      settings.hard,
+      Math.random,
+      settings.surpriseMode === 'specific' ? settings.surprisePool ?? [] : [],
+    ),
+  );
 
   return (
     <div

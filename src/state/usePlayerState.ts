@@ -11,6 +11,7 @@ import type {
 import { createDefaultState } from './defaultState';
 import { validScene } from '../engine/types';
 import { connectCloud, mergePlayer, type CloudSync } from '../storage/cloudSync';
+import { attemptMinutes, dayKey, mergeProgress, progressPointFrom } from '../engine/training';
 
 const SAVE_DEBOUNCE_MS = 500;
 
@@ -26,9 +27,7 @@ export interface UsePlayerState {
 }
 
 export function usePlayerState(storage: AppStorage = defaultStorage): UsePlayerState {
-  const [state, setState] = useState<PersistedState>(
-    () => storage.load() ?? createDefaultState(),
-  );
+  const [state, setState] = useState<PersistedState>(() => withBackfill(storage.load() ?? createDefaultState()));
   const stateRef = useRef(state);
   stateRef.current = state;
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -159,8 +158,16 @@ function updatePlayerWithAttempt(prev: Player, attempt: SessionAttempt): Player 
     }
   }
 
+  const point = progressPointFrom(attempt);
+  const progress = point ? mergeProgress(prev.progress, [point]) : prev.progress ?? [];
+  const day = dayKey(attempt.finishedAt);
+  const playByDay = { ...(prev.playByDay ?? {}) };
+  playByDay[day] = Math.round(((playByDay[day] ?? 0) + attemptMinutes(attempt)) * 100) / 100;
+
   return {
     ...prev,
+    progress,
+    playByDay,
     totalAttempts: prev.totalAttempts + 1,
     lastAttemptDate: today,
     currentStreak,
@@ -182,4 +189,21 @@ function isYesterday(prev: string, today: string): boolean {
   const t = new Date(today + 'T00:00:00Z').getTime();
   const p = new Date(prev + 'T00:00:00Z').getTime();
   return t - p === 24 * 60 * 60 * 1000;
+}
+
+/** Older saves have attempt history but no progress log / minutes yet: build them once. */
+function withBackfill(state: PersistedState): PersistedState {
+  const p = state.player;
+  if ((p.progress?.length ?? 0) > 0 || state.history.length === 0) {
+    return { ...state, player: { ...p, progress: p.progress ?? [], playByDay: p.playByDay ?? {} } };
+  }
+  const points = state.history.map(progressPointFrom).filter((x): x is NonNullable<typeof x> => x !== null);
+  const playByDay: Record<string, number> = { ...(p.playByDay ?? {}) };
+  if (!p.playByDay || Object.keys(p.playByDay).length === 0) {
+    for (const a of state.history) {
+      const d = dayKey(a.finishedAt);
+      playByDay[d] = Math.round(((playByDay[d] ?? 0) + attemptMinutes(a)) * 100) / 100;
+    }
+  }
+  return { ...state, player: { ...p, progress: mergeProgress([], points), playByDay } };
 }

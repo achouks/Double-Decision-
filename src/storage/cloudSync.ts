@@ -1,4 +1,5 @@
 import type { Player, Settings } from '../engine/types';
+import { mergeDays, mergeProgress } from '../engine/training';
 
 /**
  * Optional sync to the Claude artifact database, so progress survives when
@@ -66,6 +67,8 @@ export async function connectCloud(): Promise<CloudSync | null> {
             ...d.player,
             bestThresholdByStage: { ...(d.player.bestThresholdByStage ?? {}) },
             bestHardByStage: { ...(d.player.bestHardByStage ?? {}) },
+            progress: [...(d.player.progress ?? [])],
+            playByDay: { ...(d.player.playByDay ?? {}) },
           },
           updatedAt: Number(d.updatedAt) || 0,
         };
@@ -116,5 +119,7 @@ export function mergePlayer(a: Player, b: Player): Player {
     longestStreak: Math.max(a.longestStreak, b.longestStreak),
     bestThresholdByStage: mergeBests(a.bestThresholdByStage, b.bestThresholdByStage),
     bestHardByStage: mergeBests(a.bestHardByStage, b.bestHardByStage),
+    progress: mergeProgress(a.progress, b.progress),
+    playByDay: mergeDays(a.playByDay, b.playByDay),
   };
 }

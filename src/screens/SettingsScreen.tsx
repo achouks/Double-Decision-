@@ -96,9 +96,66 @@ export default function SettingsScreen({ player, onBack }: Props) {
         </div>
       </Row>
 
+      {s.scene === 'surprise' && (
+        <Row
+          label="Surprise me picks from"
+          sub={
+            s.surpriseMode === 'specific'
+              ? (s.surprisePool ?? []).length === 0
+                ? 'Tap the themes to include. Until you pick one, all themes are used.'
+                : `${(s.surprisePool ?? []).length} of ${SCENES.length} themes. Tap to add or remove.`
+              : 'Every theme.'
+          }
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <Pill active={s.surpriseMode !== 'specific'} onClick={() => player.updateSettings({ surpriseMode: 'all' })}>
+                All themes
+              </Pill>
+              <Pill
+                active={s.surpriseMode === 'specific'}
+                onClick={() => player.updateSettings({ surpriseMode: 'specific' })}
+              >
+                Specific themes
+              </Pill>
+            </div>
+            {s.surpriseMode === 'specific' && (
+              <div
+                role="group"
+                aria-label="Themes for Surprise me"
+                style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}
+              >
+                {SCENES.map((sc) => {
+                  const pool = s.surprisePool ?? [];
+                  const on = pool.includes(sc.id);
+                  return (
+                    <Pill
+                      key={sc.id}
+                      active={on}
+                      onClick={() =>
+                        player.updateSettings({
+                          surprisePool: on ? pool.filter((x) => x !== sc.id) : [...pool, sc.id],
+                        })
+                      }
+                    >
+                      {on ? '✓ ' : ''}
+                      {sc.label}
+                    </Pill>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </Row>
+      )}
+
       <Row
         label="Hard mode"
-        sub={`4 look-alike choices in the centre instead of 2. Works in ${HARD_SCENE_LABELS.join(', ')}; other scenes stay at 2. Best times are kept separately.`}
+        sub={`4 look-alike choices in the centre instead of 2. ${
+          HARD_SCENE_LABELS.length === SCENES.length
+            ? 'Works in every scene.'
+            : `Works in ${HARD_SCENE_LABELS.join(', ')}; other scenes stay at 2.`
+        } Best times are kept separately.`}
       >
         <Toggle label="Hard mode" checked={s.hard} onChange={(v) => player.updateSettings({ hard: v })} />
       </Row>
