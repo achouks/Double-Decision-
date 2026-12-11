@@ -1,4 +1,4 @@
-# Double Decision — themed edition (general)
+# Double Decision — themed edition
 
 A free speed-of-processing / divided-attention brain-training game built on the
 **Useful Field of View (UFOV)** paradigm. That's the task used in the speed-training
